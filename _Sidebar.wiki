@@ -1,4 +1,3 @@
-<span id="outpost"></span>
 == Outpost ==
 
 * [[Home.md|Home]]
@@ -9,13 +8,12 @@
 * [[Design]]
 * [[Costs]]
 
-<span id="the-future"></span>
-== '''The Future''' ==
+== The Future==
 
 * [[Milestones]]
 * [[Sprintnotes]]
 
-<span id="concepts"></span>
+
 == Concepts ==
 
 * [[Teams-and-Directories|Teams and Directories]]
@@ -25,7 +23,6 @@
 * [[Roles]]
 * [[concepts|View more]]
 
-<span id="using-outpost"></span>
 = Using outpost =
 
 * [[Service-management|Service management]]
@@ -35,7 +32,6 @@
 * [[Reporting]]
 * [[Ofsted-integration|Ofsted integration]]
 
-<span id="for-developers"></span>
 = For developers =
 
 * [[Getting-started|Getting started]]
