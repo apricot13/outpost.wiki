@@ -1,0 +1,61 @@
+<span id="developers-guide-to-getting-setup-with-outpost"></span>
+== Developers guide to getting setup with Outpost ==
+
+Skip the parts that are not relevant to you.
+
+<span id="installing-nodejs"></span>
+=== Installing nodejs ===
+
+'''NB: Don’t install from nodejs.org it messes with nvm'''
+
+* Install nodejs <code>brew install node</code>
+* Install [https://github.com/nvm-sh/nvm Node version manager]
+* [https://yarnpkg.com/getting-started/install Install yarn]
+
+A useful app to install is nmongodb-compass. <code>brew install --cask mongodb-compass</code>
+
+<span id="installing-ruby"></span>
+=== Installing ruby ===
+
+* Install ruby <code>brew install ruby</code>
+* Install rbenv <code>brew install rbenv</code>
+* Install postgresql <code>brew install postgresql</code>
+
+Use postico to view the database in a gui <code>brew install --cask postico</code>
+
+* <code>rbenv install 3.0.3</code> NB version may change
+
+If your using oh-my-zsh the [https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/postgres postgres plugin] is very handy.
+
+<span id="installing-outpost-platform"></span>
+== Installing Outpost platform ==
+
+This walks you through setting up Outpost, Outpost API and Scout. You can leave out the parts you don’t need.
+
+<syntaxhighlight lang="sh">mkdir outpost-platform
+cd outpost-platform
+git clone git@github.com:wearefuturegov/outpost.git
+git clone git@github.com:wearefuturegov/outpost-api-service.git
+git clone git@github.com:wearefuturegov/scout-x.git</syntaxhighlight>
+<span id="installing-outpost"></span>
+=== Installing Outpost ===
+
+<span id="setup-postgres-for-outpost"></span>
+== Setup postgres for outpost ==
+
+Create the outpost user and role
+
+<syntaxhighlight lang="sh">createuser -s outpost</syntaxhighlight>
+<span id="setup-api-keys"></span>
+== Setup API keys ==
+
+<syntaxhighlight lang="sh">cd outpost
+bundle install
+npm install</syntaxhighlight>
+<span id="trouble-shooting"></span>
+== Trouble shooting ==
+
+<span id="webpacker-cant-find-application.js"></span>
+=== Webpacker can’t find application.js ===
+
+<code>Webpacker can't find application.js in /Users/han/src/outpost-platform/outpost/public/packs/manifest.json. Possible causes:</code> [[File:https://user-images.githubusercontent.com/649148/190402766-387e7284-b516-409f-9117-4b48b83d4b51.png|Screenshot 2022-09-15 at 1 23 54 pm]]

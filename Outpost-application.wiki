@@ -1,0 +1,310 @@
+* Ruby on Rails application
+* Postgres database
+* Uses cron jobs
+
+Heroku - Papertrail - Sentry - Scheduler - Postgres
+
+GovUK Notify
+
+Google cloud platform
+
+<span id="deployment-checklist"></span>
+= Deployment checklist =
+
+Before deploying Outpost the following information/services will be needed.
+
+Feel free to copy this table and add your details prior to deployment
+
+Some I haven’t included as they are set by Heroku or the resources automatically. I’ve left <code>DATABASE_URL</code> in though since its kind of important even though heroku sets it up for you!
+
+<span id="outpost"></span>
+== Outpost ==
+
+{|
+!width="25%"| ENV VAR
+!width="25%"| Value
+!width="25%"| Description
+!width="25%"| Service
+|-
+| <code>FEEDBACK_FORM_URL</code>
+|
+| Link to a feedback form for the service. Shown with the BETA banner for community users.
+| Any
+|-
+|
+|
+|
+|
+|-
+| <code>GOOGLE_API_KEY</code>
+| <code>outpost_geocode_&lt;ENV&gt;</code>
+| with the geocoding API enabled, to geocode postcodes
+| See [[Outpost-application#Google-maps|Google maps]]
+|-
+| <code>GOOGLE_CLIENT_KEY</code>
+| <code>outpost_maps_&lt;ENV&gt;</code>
+| with the javascript and static maps APIs enabled, to add map views to admin screens
+| See [[Outpost-application#Google-maps|Google maps]]
+|-
+|
+|
+|
+|
+|-
+| <code>GCP_PROJECT</code>
+|
+| Used for settings and logo upload
+| Google cloud storage
+|-
+| <code>GCP_BUCKET</code>
+|
+| Used for settings and logo upload
+| Google cloud storage
+|-
+| <code>GCP_PROJECT_ID</code>
+|
+| Used for settings and logo upload
+| Google cloud storage
+|-
+| <code>GCP_PRIVATE_KEY_ID</code>
+|
+| Used for settings and logo upload
+| Google cloud storage
+|-
+| <code>GCP_PRIVATE_KEY</code>
+|
+| Used for settings and logo upload
+| Google cloud storage
+|-
+| <code>GCP_CLIENT_EMAIL</code>
+|
+| Used for settings and logo upload
+| Google cloud storage
+|-
+| <code>GCP_CLIENT_ID</code>
+|
+| Used for settings and logo upload
+| Google cloud storage
+|-
+| <code>GCP_CLIENT_X509_CERT_URL</code>
+| “https://www.googleapis.com/robot/v1/”
+| Used for settings and logo upload
+| Google cloud storage
+|-
+|
+|
+|
+|
+|-
+| <code>MAILER_FROM</code>
+| <code>no-reply@blah.com</code>
+| From email for emails
+| GOV.UK Notify / Sendgrid
+|-
+| <code>MAILER_HOST</code>
+| <code>https://outpost.blah.com</code>
+| where the app lives on the web, to correctly form urls in emails
+| GOV.UK Notify / Sendgrid
+|-
+| <code>NOTIFY_API_KEY</code>
+|
+| API key for GOV.UK Notify
+| GOV.UK Notify
+|-
+| <code>NOTIFY_TEMPLATE_ID</code>
+|
+| Template ID for GOV.UK Notify
+| GOV.UK Notify
+|-
+| <code>SENDGRID_API_KEY</code>
+|
+| Not used
+| Sendgrid
+|-
+|
+|
+|
+|
+|-
+| <code>OFSTED_API_KEY</code>
+|
+| API key for ofsted
+|
+|-
+| <code>OFSTED_FEED_API_ENDPOINT</code>
+|
+| Endpoint for ofsted feed
+|
+|-
+|
+|
+|
+|
+|-
+| <code>DATABASE_URL</code>
+| <code>postgres://...</code>
+| Filled in automatically by heroku
+| Heroku
+|-
+| <code>DB_URI</code>
+| <code>mongodb+srv://&lt;USERNAME&gt;:&lt;PASSWORD&gt;@&lt;INSTANCE&gt;/&lt;USERNAME&gt;?retryWrites=true&amp;w=majority</code>
+| Provided by Atlas MongoDB
+| Atlas MongoDB
+|-
+| <code>LANG</code>
+| <code>en_US.UTF-8</code>
+|
+|
+|-
+|
+|
+|
+|
+|-
+| <s><code>SCOUT_BUILD_HOOK</code></s> (deprecated)
+|
+| Outpost will make a POST request to this webhook URL whenever taxonomies are changed. Intended to trigger Scout rebuilds.
+| Netlify
+|-
+| <s><code>SCOUT_URL</code></s> (deprecated)
+|
+| Used in emails when changes have been approved.
+| Netlify
+|-
+|
+|
+|
+|
+|-
+| <s><code>OUTPOST_INSTANCE_NAME</code></s> (deprecated)
+|
+| the name of the Outpost instance. This will appear in invite emails to new users, to let them know who the email is from.
+|
+|-
+| <s><code>INSTANCE</code></s> (deprecated?)
+|
+| Was used to set instance specific options before settings were introduced
+|
+|}
+
+<span id="extras"></span>
+=== Extras ===
+
+* <code>HEROKU_APP_ID</code>
+* <code>HEROKU_APP_NAME</code>
+* <code>HEROKU_RELEASE_CREATED_AT</code>
+* <code>HEROKU_RELEASE_VERSION</code>
+* <code>HEROKU_SLUG_COMMIT</code>
+* <code>HEROKU_SLUG_DESCRIPTION</code>
+* <code>PAPERTRAIL_API_TOKEN</code>
+* <code>RACK_ENV</code>
+* <code>RAILS_ENV</code>
+* <code>RAILS_LOG_TO_STDOUT</code> enabled
+* <code>RAILS_SERVE_STATIC_FILES</code> enabled
+* <code>SECRET_KEY_BASE</code>
+* <code>SENTRY_DSN</code>
+
+<span id="more-info"></span>
+=== More info ===
+
+<code>FEEDBACK_FORM_URL</code> [[File:https://user-images.githubusercontent.com/649148/189724161-db9ac2b6-41d5-4290-bb2a-21562d90a003.png|image]]
+
+<span id="deploying"></span>
+= Deploying =
+
+<span id="staging"></span>
+== Staging ==
+
+'''NB your heroku remote branch name may vary!'''
+
+<syntaxhighlight lang="sh">git push heroku-outpost-staging production:master</syntaxhighlight>
+Pushes the <code>production</code> branch to the heroku staging branch <code>master</code>
+
+<span id="production"></span>
+== Production ==
+
+'''NB your heroku remote branch name may vary!'''
+
+<syntaxhighlight lang="sh">git push heroku-outpost-production production:master</syntaxhighlight>
+Pushes the <code>production</code> branch to the heroku production branch <code>master</code>
+
+<span id="cron-jobs"></span>
+= Cron jobs =
+
+* ☐ Add crons needed here
+
+<span id="google-cloud-storage"></span>
+= Google cloud storage =
+
+<span id="what-you-will-need-to-create"></span>
+== What you will need to create ==
+
+'''dev, staging and prod!'''
+
+# Google cloud storage &gt; create a bucket
+
+* <code>outpost_dev</code>
+** location type: region - <code>europe-west2</code> (london)
+** storage classe: <code>standard</code>
+** access to objects - “Enforce public access prevention on this bucket” unchecked, access control is uniform
+** protect object data: none<br />
+
+
+<ol start="2" style="list-style-type: decimal;">
+<li>Create credentials in APIs and services &gt; + create credentials &gt; service account</li></ol>
+
+* <code>outpost-dev</code>
+** description: <code>Service account for access to activestorage bucket on development account</code>
+* Grant this service account access to the project
+** skip
+* Grant users access to this service account
+** skip
+
+<ol start="3" style="list-style-type: decimal;">
+<li>Download credentials</li></ol>
+
+* Go into IAM and admin &gt; Service Accounts and find the one you just created, select <code>keys</code> at the top
+* Click Add Key &gt; key type JSON
+* Store the details in 1password <code>TPX outpost google storage credentials - DEV</code>
+* Add them to the project
+
+<ol start="4" style="list-style-type: decimal;">
+<li>add service account to bucket</li></ol>
+
+* go to your bucket
+* permissions &gt; + add enter email address of service account
+* Grant service account access to the project:
+** Cloud Storage &gt; Storage Admin role
+
+How to get cloud storage credentials
+
+<pre class="yml">GCP_PROJECT=
+GCP_BUCKET=
+GCP_PROJECT_ID=
+GCP_PRIVATE_KEY_ID=
+GCP_PRIVATE_KEY=&quot;&quot;
+GCP_CLIENT_EMAIL=
+GCP_CLIENT_ID=
+GCP_CLIENT_X509_CERT_URL=&quot;&quot;</pre>
+<span id="google-maps"></span>
+= Google maps =
+
+<span id="what-you-will-need-to-create-1"></span>
+== What you will need to create ==
+
+Don’t forget to make the staging and dev ones - never use the wrong ones in the wrong environment.
+
+* <code>outpost_geocode_prod</code>, <code>outpost_geocode_dev</code>, <code>outpost_geocode_staging</code>
+** AKA <code>GOOGLE_API_KEY</code>
+** APIs:
+*** Geocode API
+** Restrictions:
+*** None
+* <code>outpost_maps_prod</code>, <code>outpost_maps_dev</code>, <code>outpost_maps_staging</code>,
+** AKA <code>GOOGLE_CLIENT_KEY</code>
+** APIs:
+*** Maps JavaScript API
+*** Maps Static API
+*** Places API
+** Restrictions:
+*** Outpost url

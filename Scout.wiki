@@ -1,0 +1,408 @@
+ReactJS and styled components Netlify deploys Google cloud platform Google analytics GovUK Notify
+
+<span id="deployment-checklist"></span>
+= Deployment checklist =
+
+In Netlify we have the ability to set different environmental variables based on the branch name. By default <code>STAGING</code> and <code>DEVELOP</code> are also auto-built along with <code>MASTER</code> (production).
+
+You can add <code>STAGING_</code> under any of these env variables to make them different in different environments.
+
+{|
+!width="20%"| ENV VAR
+!width="20%"| Value
+!width="20%"| Description
+!width="20%"| Service
+!width="20%"|
+|-
+| <code>EMAIL_HOST</code>
+| <code>&lt;SCOUT URL&gt;</code>
+| URLs in emails will be built using this
+| GOV.UK Notify / Sendgrid
+|
+|-
+| <code>STAGING_EMAIL_HOST</code>
+| <code>&lt;SCOUT STAGING URL&gt;</code>
+| URLs in emails will be built using this
+| GOV.UK Notify / Sendgrid
+|
+|-
+| <code>NOTIFY_API_KEY</code>
+|
+| API key for GOV.UK Notify
+|
+|
+|-
+| <code>NOTIFY_TEMPLATE_ID</code>
+|
+| Template ID for GOV.UK Notify
+|
+|
+|-
+|
+|
+|
+|
+|
+|-
+| <code>FILTERS_DATASOURCE</code>
+| <code>https://&lt;OUTPOST URL&gt;/api/v1</code>
+| The url for outpost (not the API) used for fetching taxonomies etc from the database on build
+| Outpost
+|
+|-
+| <code>STAGING_FILTERS_DATASOURCE</code>
+| <code>https://&lt;OUTPOST STAGING URL&gt;/api/v1</code>
+| The url for outpost (not the API) used for fetching taxonomies etc from the database on build
+| Outpost
+|
+|-
+|
+|
+|
+|
+|
+|-
+| <code>REACT_APP_API_HOST</code>
+| <code>https://&lt;OUTPOST API SERVICE URL&gt;/api/v1</code>
+| The url for the API service. Used to display services on scout.
+| Outpost API service
+|
+|-
+| <code>STAGING_REACT_APP_API_HOST</code>
+| <code>https://&lt;OUTPOST API SERVICE STAGING URL&gt;/api/v1</code>
+| The url for the API service. Used to display services on scout.
+| Outpost API service
+|
+|-
+|
+|
+|
+|
+|
+|-
+| <code>REACT_APP_FEEDBACK_URL</code>
+| Url to feedback form
+| If set, scout displays a section in the footer prompting for feedback on scout
+|
+|
+|-
+| <code>REACT_APP_OUTPOST_LOGIN_URL</code>
+| Url to login form
+| URL to the login page for outpost, this could also take you to a CMS page with some blurb to serve as an introduction to the system. If this field is empty there is no prompt to login in the footer of scout.
+|
+|
+|-
+| <code>REACT_APP_OUTPOST_REGISTER_URL</code>
+| Url to register form
+| URL to the register page for outpost, this could also take you to a CMS page with some blurb to serve as an introduction to the system. If this field is empty there is no prompt to register in the footer of scout
+|
+|
+|-
+|
+|
+|
+|
+|
+|-
+| <code>REACT_APP_GA_PROPERTY_ID</code>
+|
+|
+| Google analytics
+|
+|-
+|
+|
+|
+|
+|
+|-
+| <code>REACT_APP_GOOGLE_CLIENT_KEY</code>
+|
+|
+| See [[#Google-maps|Google maps]]
+|
+|-
+| <code>REACT_APP_GOOGLE_STATIC_MAPS_API_KEY</code>
+|
+|
+| See [[#Google-maps|Google maps]]
+|
+|-
+| <code>STAGING_REACT_APP_GOOGLE_STATIC_MAPS_API_KEY</code>
+|
+|
+| See [[#Google-maps|Google maps]]
+|
+|-
+|
+|
+|
+|
+|
+|-
+| <code>REACT_APP_THEME</code>
+| <code>bod</code>, <code>bfis</code>, <code>generic</code>, <code>tvp</code>
+| Short code to tell scout which theme to apply
+|
+|
+|-
+| <code>REACT_APP_SCOUT_URL</code>
+| <code>https://&lt;SCOUT URL&gt;</code>
+| Url for scout
+|
+|
+|-
+| <code>REACT_APP_TARGETS</code>
+| <code>bfis,bod</code>, <code>bod</code>, <code>bfis</code>
+| If you are not using directories feature leave this blank and the API will return all services. If you are using directories this field lets you target different data depending on your install. You can combine multiple as well. Sending bfis,bod tells the api service you want services sent to the bfis, bod or both directories. Sending just bod will show you only services sent to bod
+|
+|
+|-
+| <code>REACT_APP_OUTPOST_URL</code>
+| <code>https://&lt;OUTPOST URL&gt;</code>
+| Used to form feedback url
+|
+|
+|}
+
+<span id="scout-themes"></span>
+== Scout themes ==
+
+Scout themes have a number of settings specific to the theme. These are listed below.
+
+{|
+!width="33%"| Title
+!width="33%"| Value
+!width="33%"| Description
+|-
+| <code>slug</code>
+| <code>bfis</code>, <code>bod</code>
+| Short format for the name of the theme, used to reference the theme name by REACT_APP_THEME
+|-
+| <code>title</code>
+| Name of scout
+| The name of this scout instance.
+|-
+|
+|
+|
+|-
+| <code>contactEmail</code>
+|
+| Contact email address
+|-
+| <code>contactPhone</code>
+|
+| Contact phone number
+|-
+| <code>serviceHomepageUrl</code>
+| <code>http://www.</code>
+| Used if service, eg FIS has their own homepage
+|-
+| <code>organisation</code>
+| Council name
+| Name of the organisation, eg Buckinghamshire council or Thames Valley Police VRU
+|-
+| <code>organisationUrl</code>
+| <code>http://www.</code>
+| Organisations URL
+|-
+| <code>tagLine</code>
+| Find activities and organisations near you
+| Tagline for scout
+|-
+| <code>beta</code>
+| <code>true</code>
+| <code>false</code>
+|-
+| <code>headerLogo</code>
+| imported into file
+| logo for scout
+|-
+| <code>cookiesDisabledMessage</code>
+| Please note, some functionality such as interactive maps and location auto complete is currently disabled. Please accept cookies to use these features.
+| If cookies are disabled this is the message shown on the page in places where functionality is degraded
+|-
+| <code>cookieMessage</code>
+| html for the cookie banner
+| Shown in the cookie banner prompt on the page
+|-
+| <code>cookieName</code>
+| <code>x-scout</code>
+| Cookie name
+|-
+| <code>cookieCallback</code>
+| javascript to load after cookies are accepted
+| Include things like google tag manager etc
+|-
+| <code>footerNav</code>
+| html for custom footer navigations
+|
+|-
+| <code>mapSwitchSmall</code>
+| true
+| false
+|-
+| <code>filterOrder</code>
+| See below
+| Which filters do you want and in what order.
+|-
+| <s><code>usePresetTaxonomies</code></s>
+| See below
+| Deprecated Friday, 12 August 2022 Sometimes you don’t want all taxonomies loading from Outpost. This option lets you use taxonomies from a pre-generated json file. Loads <code>_taxonomies.json</code> file in the theme folder.
+|-
+| <code>noLocationIsCountywide</code>
+| <code>true</code>
+| false
+|-
+| <code>serviceCard.hideCategories</code>
+| <code>true</code>
+| false
+|-
+|
+|
+|
+|-
+| <code>targets</code>
+| Set in ENV VARS
+| See REACT_APP_TARGETS in ‣
+|-
+| <code>outpostLoginUrl</code>
+| Set in ENV VARS
+|
+|-
+| <code>outpostRegisterUrl</code>
+| Set in ENV VARS
+|
+|-
+| <code>feedbackUrl</code>
+| Set in ENV VARS
+|
+|-
+| <code>scoutUrl</code>
+| Set in ENV VARS
+|
+|}
+
+<pre class="jsx">[
+    {
+      order: 1,
+      name: &quot;send-needs&quot;,
+    },
+    {
+      order: 2,
+      name: &quot;ages&quot;,
+    },
+    {
+      order: 3,
+      name: &quot;accessibilities&quot;,
+    },
+    {
+      order: 4,
+      name: &quot;only-show&quot;,
+    },
+    {
+      order: 5,
+      name: &quot;days&quot;,
+    },
+    {
+      order: 6,
+      name: &quot;suitabilities&quot;,
+    },
+  ]</pre>
+Preset taxonomies has now been deprecated.
+
+<syntaxhighlight lang="json">[{
+    "id": 3,
+    "label": "Things to do",
+    "slug": "things-to-do",
+    "level": 0,
+    "children": []
+}, {
+    "id": 273,
+    "label": "Advice and support",
+    "slug": "advice-and-support",
+    "level": 0,
+    "children": [{
+        "id": 274,
+        "label": "Health and wellbeing",
+        "slug": "health-and-wellbeing",
+        "level": 1,
+        "children": []
+    }, {
+        "id": 403,
+        "label": "Transport",
+        "slug": "transport",
+        "level": 1,
+        "children": []
+    }, {
+        "id": 404,
+        "label": "For older people",
+        "slug": "for-older-people",
+        "level": 1,
+        "children": []
+    }, {
+        "id": 405,
+        "label": "Faith groups",
+        "slug": "faith-groups",
+        "level": 1,
+        "children": []
+    }, {
+        "id": 406,
+        "label": "Befriending",
+        "slug": "befriending",
+        "level": 1,
+        "children": []
+    }, {
+        "id": 407,
+        "label": "Staying at home due to coronavirus",
+        "slug": "staying-at-home-due-to-coronavirus",
+        "level": 1,
+        "children": []
+    }, {
+        "id": 408,
+        "label": "Foodbanks",
+        "slug": "foodbanks",
+        "level": 1,
+        "children": []
+    }]
+}, {
+    "id": 287,
+    "label": "Education and learning",
+    "slug": "education-and-learning",
+    "level": 0,
+    "children": []
+}, {
+    "id": 402,
+    "label": "Staying active",
+    "slug": "staying-active",
+    "level": 0,
+    "children": []
+}, {
+    "id": 409,
+    "label": "Environment",
+    "slug": "environment",
+    "level": 0,
+    "children": []
+}]</syntaxhighlight>
+<span id="google-maps"></span>
+= Google maps =
+
+<span id="what-you-will-need-to-create"></span>
+== What you will need to create ==
+
+Don’t forget to make the staging and dev ones - never use the wrong ones in the wrong environment.
+
+* <code>scout_maps_prod</code>, <code>scout_maps_dev</code>, <code>scout_maps_staging</code>
+** AKA
+** APIs:
+*** Maps JavaScript API
+*** Maps Static API
+*** Places API
+** Restrictions:
+*** Scout url
+* <code>scout_maps_static_prod</code>, <code>scout_maps_static_dev</code>, <code>scout_maps_static_staging</code>
+** APIs:
+*** Maps Static API
+** Restrictions
+*** Scout url

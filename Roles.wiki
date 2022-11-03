@@ -1,0 +1,14 @@
+There are three main user roles in the Outpost platform
+
+<span id="users"></span>
+= 1. Users =
+
+In order to add or edit information users need to be registered, however the [[Outpost%20API|Outpost API]]
+
+<span id="community-users"></span>
+= 2. Community users =
+
+Also known as [[Organisation-management|organisations]].
+
+<span id="administrators"></span>
+= 3. Administrators =
